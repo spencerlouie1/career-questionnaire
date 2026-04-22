@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{RECIPIENT_NAME}} — Part 2: Follow-Up Questions</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --text: #2d2a26;
+    --text-secondary: #6b6560;
+    --accent: #3d6b5e;
+    --accent-light: #e8f0ed;
+    --border: #e2ddd8;
+    --input-bg: #fdfcfb;
+    --input-border: #d4cfc9;
+    --input-focus: #3d6b5e;
+    --section-bg: #f5f2ee;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 17px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem 6rem;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; color: var(--text); }
+  .subtitle { font-size: 1rem; color: var(--text-secondary); margin-bottom: 2rem; font-style: italic; }
+
+  .instructions {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2.5rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .instructions p { margin-bottom: 0.6rem; }
+  .instructions p:last-child { margin-bottom: 0; }
+  .instructions strong { color: var(--accent); }
+
+  .context-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .context-box strong {
+    color: var(--text);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .section { margin-bottom: 3rem; }
+
+  .section-header {
+    background: var(--section-bg);
+    padding: 1.2rem 1.4rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .section-header h2 { font-size: 1.35rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+  .section-header p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+
+  .question { margin-bottom: 1.8rem; }
+  .question-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .question-hint {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 0.8rem 1rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    background: var(--input-bg);
+    color: var(--text);
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(61, 107, 94, 0.12);
+  }
+  textarea.short { min-height: 50px; }
+  textarea.tall { min-height: 140px; }
+
+  input[type="text"] {
+    padding: 0.6rem 0.8rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    background: var(--input-bg);
+    color: var(--text);
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(61, 107, 94, 0.12);
+  }
+
+  .dual-answer { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dual-answer .dual-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .nav-progress {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .export-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+  }
+
+  .btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.65rem 1.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #345c50; }
+  .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--section-bg); }
+
+  .toast {
+    position: fixed;
+    bottom: 5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: white;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.88rem;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2.5rem;
+  }
+  .toc h3 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+  }
+  .toc ol {
+    padding-left: 1.4rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc li { margin-bottom: 0.25rem; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .spacer { height: 3rem; }
+
+  @media (max-width: 600px) {
+    html { font-size: 16px; }
+    body { padding: 1rem 0.75rem 5rem; }
+    .dual-answer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!--
+  CURSOR INSTRUCTIONS (remove this comment in generated file):
+  
+  To generate Part 2 for a specific recipient:
+  1. Read their part1-answers.md.
+  2. Replace {{RECIPIENT_NAME}} with their first name.
+  3. Replace {{STORAGE_KEY}} with a unique key like "career-followup-<name>-v1".
+  4. Replace the 7 section blocks below (A through G) with tailored questions based on their Part 1 answers.
+     - Each question has: a question label (text), a context-box ("Why this is asked", referencing their Part 1), and an optional question-hint (italic).
+     - Each textarea must have a unique data-id (A1, A2, B1, ...).
+     - Skip any section not relevant to this recipient (e.g., skip D if no entrepreneurial signals in Part 1).
+     - Target 3-4 questions per included section, 21-28 total.
+  5. Update the TOC to match the included sections.
+-->
+
+<div class="nav">
+  <div class="nav-title">{{RECIPIENT_NAME}} — Part 2</div>
+  <div class="nav-progress" id="progress">0 / 0 answered</div>
+</div>
+
+<div class="spacer"></div>
+
+<h1>Part 2: Follow-Up for {{RECIPIENT_NAME}}</h1>
+<p class="subtitle">Based on your Part 1 answers, these follow-ups dig deeper into specific patterns worth examining before the final analysis.</p>
+
+<div class="instructions">
+  <p><strong>Why this is shorter than Part 1:</strong> Part 1 cast a wide net. This section narrows in on the patterns and tensions that surfaced in your answers. Every question here is a direct follow-up to something you wrote.</p>
+  <p><strong>How to answer:</strong> Same as before. Honest, not polished. Your answers auto-save. Export when done.</p>
+</div>
+
+<div class="toc">
+  <h3>Sections</h3>
+  <ol>
+    <li><a href="#sA">{{SECTION_A_TITLE}}</a></li>
+    <li><a href="#sB">{{SECTION_B_TITLE}}</a></li>
+    <li><a href="#sC">{{SECTION_C_TITLE}}</a></li>
+    <li><a href="#sD">{{SECTION_D_TITLE}}</a></li>
+    <li><a href="#sE">{{SECTION_E_TITLE}}</a></li>
+    <li><a href="#sF">{{SECTION_F_TITLE}}</a></li>
+    <li><a href="#sG">{{SECTION_G_TITLE}}</a></li>
+  </ol>
+</div>
+
+<!-- ==================== SECTION A ==================== -->
+<div class="section" id="sA">
+  <div class="section-header">
+    <h2>A. {{SECTION_A_TITLE}}</h2>
+    <p>{{SECTION_A_DESCRIPTION}}</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{A1_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{A1_CONTEXT}}
+    </div>
+    <p class="question-hint">{{A1_HINT}}</p>
+    <textarea data-id="A1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{A2_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{A2_CONTEXT}}
+    </div>
+    <p class="question-hint">{{A2_HINT}}</p>
+    <textarea data-id="A2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{A3_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{A3_CONTEXT}}
+    </div>
+    <textarea data-id="A3"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION B ==================== -->
+<div class="section" id="sB">
+  <div class="section-header">
+    <h2>B. {{SECTION_B_TITLE}}</h2>
+    <p>{{SECTION_B_DESCRIPTION}}</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{B1_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{B1_CONTEXT}}
+    </div>
+    <textarea data-id="B1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{B2_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{B2_CONTEXT}}
+    </div>
+    <textarea data-id="B2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{B3_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{B3_CONTEXT}}
+    </div>
+    <textarea data-id="B3"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION C ==================== -->
+<div class="section" id="sC">
+  <div class="section-header">
+    <h2>C. {{SECTION_C_TITLE}}</h2>
+    <p>{{SECTION_C_DESCRIPTION}}</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{C1_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{C1_CONTEXT}}
+    </div>
+    <textarea data-id="C1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{C2_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{C2_CONTEXT}}
+    </div>
+    <textarea data-id="C2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{C3_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{C3_CONTEXT}}
+    </div>
+    <textarea data-id="C3"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION D ==================== -->
+<div class="section" id="sD">
+  <div class="section-header">
+    <h2>D. {{SECTION_D_TITLE}}</h2>
+    <p>{{SECTION_D_DESCRIPTION}}</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{D1_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{D1_CONTEXT}}
+    </div>
+    <textarea data-id="D1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{D2_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{D2_CONTEXT}}
+    </div>
+    <textarea data-id="D2"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{D3_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{D3_CONTEXT}}
+    </div>
+    <textarea data-id="D3" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION E ==================== -->
+<div class="section" id="sE">
+  <div class="section-header">
+    <h2>E. {{SECTION_E_TITLE}}</h2>
+    <p>{{SECTION_E_DESCRIPTION}}</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{E1_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{E1_CONTEXT}}
+    </div>
+    <textarea data-id="E1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{E2_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{E2_CONTEXT}}
+    </div>
+    <textarea data-id="E2"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{E3_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{E3_CONTEXT}}
+    </div>
+    <textarea data-id="E3"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION F ==================== -->
+<div class="section" id="sF">
+  <div class="section-header">
+    <h2>F. {{SECTION_F_TITLE}}</h2>
+    <p>{{SECTION_F_DESCRIPTION}}</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{F1_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{F1_CONTEXT}}
+    </div>
+    <textarea data-id="F1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{F2_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{F2_CONTEXT}}
+    </div>
+    <textarea data-id="F2"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{F3_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{F3_CONTEXT}}
+    </div>
+    <textarea data-id="F3"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION G ==================== -->
+<div class="section" id="sG">
+  <div class="section-header">
+    <h2>G. {{SECTION_G_TITLE}}</h2>
+    <p>{{SECTION_G_DESCRIPTION}}</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{G1_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{G1_CONTEXT}}
+    </div>
+    <textarea data-id="G1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{G2_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{G2_CONTEXT}}
+    </div>
+    <textarea data-id="G2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">{{G3_QUESTION}}</label>
+    <div class="context-box">
+      <strong>Why this is asked:</strong> {{G3_CONTEXT}}
+    </div>
+    <textarea data-id="G3" class="tall"></textarea>
+  </div>
+</div>
+
+<div style="text-align:center; padding:2rem 0 1rem; color:var(--text-secondary); font-size:0.9rem;">
+  You've reached the end. Take your time. Export when ready.
+</div>
+
+<div class="export-bar">
+  <button class="btn btn-secondary" onclick="saveProgress()">Save Progress</button>
+  <button class="btn btn-primary" onclick="exportMarkdown()">Export as Markdown</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = '{{STORAGE_KEY}}';
+
+function getAllInputs() {
+  return document.querySelectorAll('textarea[data-id], input[data-id]');
+}
+
+function collectAnswers() {
+  const answers = {};
+  getAllInputs().forEach(el => {
+    answers[el.dataset.id] = el.value;
+  });
+  return answers;
+}
+
+function restoreAnswers(answers) {
+  if (!answers) return;
+  getAllInputs().forEach(el => {
+    if (el.dataset.id in answers) {
+      el.value = answers[el.dataset.id];
+    }
+  });
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collectAnswers()));
+  showToast('Progress saved');
+}
+
+function autoSave() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collectAnswers()));
+}
+
+function updateProgress() {
+  const inputs = getAllInputs();
+  let filled = 0;
+  inputs.forEach(el => {
+    if (el.value.trim()) filled++;
+  });
+  document.getElementById('progress').textContent = `${filled} / ${inputs.length} answered`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function exportMarkdown() {
+  const date = new Date().toISOString().split('T')[0];
+  let md = `# Part 2 Follow-Up \u2014 {{RECIPIENT_NAME}}\n\n`;
+  md += `**Completed on**: ${date}\n\n---\n\n`;
+
+  const sections = document.querySelectorAll('.section');
+  sections.forEach(section => {
+    const header = section.querySelector('.section-header h2');
+    if (header) {
+      md += `## ${header.textContent}\n\n`;
+    }
+
+    const questions = section.querySelectorAll('.question');
+    questions.forEach(q => {
+      const label = q.querySelector('.question-label');
+      if (label) {
+        md += `**${label.textContent.trim()}**\n\n`;
+      }
+
+      const ctx = q.querySelector('.context-box');
+      if (ctx) {
+        const ctxText = ctx.textContent.trim().replace(/^Why this is asked:\s*/i, '');
+        md += `_Context: ${ctxText}_\n\n`;
+      }
+
+      const dualLabels = q.querySelectorAll('.dual-label');
+      if (dualLabels.length > 0) {
+        dualLabels.forEach(dl => {
+          const ta = dl.nextElementSibling;
+          if (ta) {
+            md += `${dl.textContent.trim()}\n\`\`\`\n${ta.value.trim() || '___'}\n\`\`\`\n\n`;
+          }
+        });
+        return;
+      }
+
+      const inputs = q.querySelectorAll('textarea[data-id], input[data-id]');
+      inputs.forEach(el => {
+        const val = el.value.trim();
+        if (el.tagName === 'TEXTAREA') {
+          md += `\`\`\`\n${val || '___'}\n\`\`\`\n\n`;
+        } else {
+          md += `${val || '___'}\n\n`;
+        }
+      });
+    });
+
+    md += '---\n\n';
+  });
+
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `part2-answers-{{RECIPIENT_NAME_LOWER}}-${date}.md`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Exported. Send the file back.');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try { restoreAnswers(JSON.parse(saved)); } catch(e) {}
+  }
+  updateProgress();
+
+  let saveTimeout;
+  document.addEventListener('input', () => {
+    updateProgress();
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(autoSave, 1000);
+  });
+});
+</script>
+
+</body>
+</html>

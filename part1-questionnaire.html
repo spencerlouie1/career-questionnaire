@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life and Career Self-Assessment</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --text: #2d2a26;
+    --text-secondary: #6b6560;
+    --accent: #3d6b5e;
+    --accent-light: #e8f0ed;
+    --border: #e2ddd8;
+    --input-bg: #fdfcfb;
+    --input-border: #d4cfc9;
+    --input-focus: #3d6b5e;
+    --section-bg: #f5f2ee;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 17px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem 1rem 6rem;
+    max-width: 740px;
+    margin: 0 auto;
+  }
+
+  h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; color: var(--text); }
+  .subtitle { font-size: 1rem; color: var(--text-secondary); margin-bottom: 2rem; font-style: italic; }
+
+  .instructions {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2.5rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .instructions p { margin-bottom: 0.6rem; }
+  .instructions p:last-child { margin-bottom: 0; }
+  .instructions strong { color: var(--accent); }
+
+  .tips {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    margin-bottom: 2.5rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+  }
+  .tips ul { padding-left: 1.2rem; margin-top: 0.4rem; }
+  .tips li { margin-bottom: 0.3rem; }
+
+  .section { margin-bottom: 3rem; }
+
+  .section-header {
+    background: var(--section-bg);
+    padding: 1.2rem 1.4rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .section-header h2 { font-size: 1.35rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+  .section-header p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.55; }
+
+  .subsection-header {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .question { margin-bottom: 1.8rem; }
+
+  .question-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .question-hint {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 0.8rem 1rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    background: var(--input-bg);
+    color: var(--text);
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(61, 107, 94, 0.12);
+  }
+
+  textarea.short { min-height: 50px; }
+  textarea.tall { min-height: 140px; }
+
+  input[type="text"], input[type="number"], select {
+    padding: 0.6rem 0.8rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    background: var(--input-bg);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input[type="text"]:focus, input[type="number"]:focus, select:focus {
+    outline: none;
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(61, 107, 94, 0.12);
+  }
+
+  select { width: 100%; }
+
+  .ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .ranking-table th {
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    background: var(--section-bg);
+    border-bottom: 2px solid var(--border);
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-secondary);
+  }
+  .ranking-table td {
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .ranking-table td:last-child { width: 100px; text-align: center; }
+  .ranking-table input[type="text"] { width: 70px; text-align: center; padding: 0.3rem; }
+  .ranking-table select { width: auto; padding: 0.3rem 0.5rem; font-size: 0.9rem; }
+
+  .checkbox-group {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.92rem;
+  }
+  .checkbox-group label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+  }
+  .checkbox-group input[type="checkbox"] {
+    margin-top: 0.25rem;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+  }
+
+  .dual-answer { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dual-answer .dual-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .percentage-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.92rem;
+    margin-bottom: 0.4rem;
+  }
+  .percentage-row input { width: 60px; text-align: center; }
+
+  .role-block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem;
+    margin-bottom: 1.5rem;
+    background: var(--surface);
+  }
+  .role-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .role-block-title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .role-remove-btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.78rem;
+    padding: 0.3rem 0.7rem;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .role-remove-btn:hover { color: #a85240; border-color: #a85240; }
+
+  .add-role-btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.7rem 1.2rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px dashed var(--accent);
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+  .add-role-btn:hover { background: #d5e5e0; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(250, 248, 245, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .nav-progress {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .export-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    z-index: 100;
+  }
+
+  .btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.65rem 1.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #345c50; }
+  .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--section-bg); }
+
+  .toast {
+    position: fixed;
+    bottom: 5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: white;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.88rem;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 2.5rem;
+  }
+  .toc h3 {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary);
+    margin-bottom: 0.6rem;
+  }
+  .toc ol {
+    padding-left: 1.4rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.9rem;
+  }
+  .toc li { margin-bottom: 0.25rem; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .spacer { height: 3rem; }
+
+  @media (max-width: 600px) {
+    html { font-size: 16px; }
+    body { padding: 1rem 0.75rem 5rem; }
+    .dual-answer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-title">Life and Career Self-Assessment</div>
+  <div class="nav-progress" id="progress">0 / 0 answered</div>
+</div>
+
+<div class="spacer"></div>
+
+<h1>Life and Career Self-Assessment</h1>
+<p class="subtitle">A structured reflection to surface what truly matters to you, the patterns shaping your choices, and what might come next.</p>
+
+<div class="instructions">
+  <p><strong>How to answer:</strong> Be honest, not aspirational. Write from your gut, not from the version of yourself you think sounds best. If a question makes you uncomfortable, that's a signal to go deeper, not skip it.</p>
+  <p><strong>Pacing:</strong> Don't complete this in one sitting. Spread it over 3 to 5 days. Answer in the morning or during quiet moments, not when you're distracted or performing.</p>
+  <p><strong>Your answers auto-save</strong> in your browser's local storage. You won't lose progress if you close the tab. When done, click "Export as Markdown" at the bottom and send the downloaded file back.</p>
+</div>
+
+<div class="tips">
+  <strong>Tips:</strong>
+  <ul>
+    <li>If you catch yourself writing what you think you "should" say, pause and rewrite what's actually true.</li>
+    <li>Some questions will feel redundant. They're approaching the same thing from different angles on purpose.</li>
+    <li>Skip sections that don't apply (e.g., if you've never had a partner, you can leave partner-specific questions blank).</li>
+    <li>For financial questions, ranges and approximations are fine. You don't need to look up exact numbers.</li>
+  </ul>
+</div>
+
+<div class="toc">
+  <h3>Sections</h3>
+  <ol>
+    <li><a href="#s1">About You</a></li>
+    <li><a href="#s2">Formative Influences</a></li>
+    <li><a href="#s3">Who You Are Right Now</a></li>
+    <li><a href="#s4">Significant Life Experiences</a></li>
+    <li><a href="#s5">Career Autopsy</a></li>
+    <li><a href="#s6">Authority and Power Dynamics</a></li>
+    <li><a href="#s7">Mental Health and Burnout</a></li>
+    <li><a href="#s8">Your Relationship with Money</a></li>
+    <li><a href="#s9">Life Values and Priorities</a></li>
+    <li><a href="#s10">Interests, Passions, and Purpose</a></li>
+    <li><a href="#s11">Skills, Strengths, and Energy</a></li>
+    <li><a href="#s12">Relationships and Community</a></li>
+    <li><a href="#s13">What You Want From Work</a></li>
+    <li><a href="#s14">The Decision</a></li>
+    <li><a href="#s15">Life Design</a></li>
+    <li><a href="#s16">Rapid Fire and Anything Else</a></li>
+  </ol>
+</div>
+
+<!-- ==================== SECTION 1: ABOUT YOU ==================== -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <h2>1. About You</h2>
+    <p>Basic context so the analysis can be grounded in your life stage, not generic.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">1.1 What is your current age?</label>
+    <input type="text" data-id="1.1" placeholder="e.g., 34" style="width:150px">
+  </div>
+
+  <div class="question">
+    <label class="question-label">1.2 How would you describe your current relationship status?</label>
+    <select data-id="1.2">
+      <option value="">Select...</option>
+      <option>Single, not dating</option>
+      <option>Single, dating</option>
+      <option>In a committed relationship, not living together</option>
+      <option>In a committed relationship, living together</option>
+      <option>Engaged</option>
+      <option>Married</option>
+      <option>Separated or divorced</option>
+      <option>Widowed</option>
+      <option>Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label class="question-label">1.3 Do you have children or other dependents?</label>
+    <p class="question-hint">Include anyone you financially support or actively care for.</p>
+    <textarea data-id="1.3" class="short" placeholder="e.g., 'No,' or 'Two kids, ages 4 and 7,' or 'Caring for aging parent'"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">1.4 What is your current work status?</label>
+    <select data-id="1.4">
+      <option value="">Select...</option>
+      <option>Employed full-time</option>
+      <option>Employed part-time</option>
+      <option>Self-employed or freelance</option>
+      <option>Running my own business</option>
+      <option>On leave (parental, medical, sabbatical, etc.)</option>
+      <option>Between jobs, looking</option>
+      <option>Between jobs, not actively looking</option>
+      <option>Student</option>
+      <option>Retired</option>
+      <option>Caregiver, not working for pay</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label class="question-label">1.5 Where do you live?</label>
+    <p class="question-hint">City, country, and rough description of environment (urban, suburban, rural). Cost of living affects interpretation.</p>
+    <textarea data-id="1.5" class="short" placeholder="e.g., 'Austin, TX, US, urban' or 'Small town in northern England, rural'"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">1.6 What's your highest level of formal education?</label>
+    <select data-id="1.6">
+      <option value="">Select...</option>
+      <option>Did not finish high school</option>
+      <option>High school or equivalent</option>
+      <option>Some college or vocational training, no degree</option>
+      <option>Associate degree or vocational certificate</option>
+      <option>Bachelor's degree</option>
+      <option>Master's degree</option>
+      <option>Doctoral or professional degree (PhD, MD, JD, etc.)</option>
+      <option>Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label class="question-label">1.7 Is there anything about your current life situation a stranger reading this should know before answering questions about who you are?</label>
+    <p class="question-hint">Major ongoing events, recent changes, anything currently taking up mental bandwidth.</p>
+    <textarea data-id="1.7" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: FORMATIVE INFLUENCES ==================== -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <h2>2. Formative Influences</h2>
+    <p>Your relationship with work, money, and success didn't start at your first job. It started in childhood. These questions uncover the deep narratives shaping your choices, often without your awareness.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2.1 What did the adults who raised you do for work when you were growing up? What was their relationship with their jobs?</label>
+    <p class="question-hint">Did they love it, endure it, sacrifice for it, resent it, use it as identity?</p>
+    <textarea data-id="2.1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2.2 What messages did you absorb growing up about what it means to be "successful"?</label>
+    <p class="question-hint">From family, culture, religion, school, community, media. Include messages you disagreed with as well as ones you internalized.</p>
+    <textarea data-id="2.2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2.3 Was there an explicit or implicit expectation about the kind of career or life you should pursue?</label>
+    <p class="question-hint">E.g., stable and high-paying, prestigious, family business, "whatever makes you happy," or getting out of the situation you grew up in.</p>
+    <textarea data-id="2.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2.4 How did your family talk about money growing up?</label>
+    <p class="question-hint">Was it a source of stress, security, pride, secrecy, shame, conflict, or something else? Did you know what your family made?</p>
+    <textarea data-id="2.4" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2.5 What's your cultural, ethnic, or religious background, and how has it shaped your definition of a good life, duty to family, or expectations around providing?</label>
+    <p class="question-hint">This can include cultural heritage, faith, class, region, or identity. Name any conflicts between what your background expects and what you actually want.</p>
+    <textarea data-id="2.5" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2.6 Who in your family or community did you secretly (or openly) want to be like when you grew up? What drew you to them?</label>
+    <textarea data-id="2.6" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2.7 Who did you NOT want to become? What specifically about their life did you want to avoid?</label>
+    <textarea data-id="2.7" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">2.8 Is there a part of you that feels like making a major change in your life or work would be letting someone down?</label>
+    <p class="question-hint">Parents, yourself, a younger version of you, a community, a culture, a spouse. Be honest.</p>
+    <textarea data-id="2.8" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 3: WHO YOU ARE RIGHT NOW ==================== -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <h2>3. Who You Are Right Now</h2>
+    <p>Before examining what you want, let's ground in who you actually are today. Not the professional version, the whole person.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3.1 In 2 to 3 sentences, how would you describe yourself to a stranger if you couldn't mention your job, company, or title?</label>
+    <textarea data-id="3.1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3.2 What are you most proud of in your life so far?</label>
+    <p class="question-hint">Not career accomplishments. Life.</p>
+    <textarea data-id="3.2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3.3 What's the version of yourself you like the most? When do you feel most like "you"?</label>
+    <textarea data-id="3.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3.4 What do the people closest to you say you're like when you're happy and relaxed vs. when you're stressed and overworked?</label>
+    <div class="dual-answer">
+      <div>
+        <div class="dual-label">Happy and relaxed:</div>
+        <textarea data-id="3.4a"></textarea>
+      </div>
+      <div>
+        <div class="dual-label">Stressed and overworked:</div>
+        <textarea data-id="3.4b"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3.5 Do you consider yourself more introverted or extroverted? How does social interaction affect your energy?</label>
+    <textarea data-id="3.5"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3.6 How do you handle conflict?</label>
+    <p class="question-hint">Avoid it, push through it, shut down, get anxious, confront directly, lash out, overexplain.</p>
+    <textarea data-id="3.6"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3.7 How do you handle uncertainty and ambiguity? Does not knowing the plan make you anxious, excited, curious, or something else?</label>
+    <textarea data-id="3.7"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">3.8 What's one thing people consistently misread about you?</label>
+    <textarea data-id="3.8"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 4: SIGNIFICANT LIFE EXPERIENCES ==================== -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <h2>4. Significant Life Experiences</h2>
+    <p>Events that shape who you are beyond career. Caregiving, loss, illness, transitions. Answer only the questions that apply; leave others blank.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">4.1 Have you experienced a major loss or grief (death, divorce, a significant ending) in the last 5 years? If so, what, and how did it reshape you?</label>
+    <textarea data-id="4.1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">4.2 Are you currently caring for, or anticipating care for, an aging or unwell loved one? If so, how is that shaping what matters to you?</label>
+    <textarea data-id="4.2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">4.3 Have you had a serious health event (your own or a loved one's) that changed how you think about time, work, or priorities?</label>
+    <textarea data-id="4.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">4.4 Have you experienced a major life transition (immigration, career change, divorce, sobriety, religious deconversion, public failure, unexpected success) that still influences how you move through the world?</label>
+    <textarea data-id="4.4" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">4.5 Has watching people you love age surfaced any feelings about your own mortality, legacy, or how you're spending your time?</label>
+    <textarea data-id="4.5" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">4.6 Is there anything about the lives of the people who raised you (their choices, regrets, sacrifices, priorities) that you want to repeat or deliberately avoid in your own life?</label>
+    <div class="dual-answer">
+      <div>
+        <div class="dual-label">Want to repeat:</div>
+        <textarea data-id="4.6a"></textarea>
+      </div>
+      <div>
+        <div class="dual-label">Want to avoid:</div>
+        <textarea data-id="4.6b"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 5: CAREER AUTOPSY ==================== -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <h2>5. Career Autopsy</h2>
+    <p>For each meaningful role you've held, answer honestly. The goal is pattern recognition across your entire career arc, not evaluating individual companies. Add a block for each role you want to reflect on (paid employment, self-employment, volunteer work that was full-time, or running a household).</p>
+  </div>
+
+  <div id="roles-container">
+    <div class="role-block" data-role-index="1">
+      <div class="role-block-header">
+        <div class="role-block-title">Role 1</div>
+      </div>
+      <div class="question">
+        <label class="question-label">Company or context, role title, duration, and a one-line description of what you did:</label>
+        <textarea data-id="role1.meta"></textarea>
+      </div>
+      <div class="question">
+        <label class="question-label">What did you genuinely enjoy about this role?</label>
+        <textarea data-id="role1.enjoyed"></textarea>
+      </div>
+      <div class="question">
+        <label class="question-label">What drained or frustrated you?</label>
+        <textarea data-id="role1.drained"></textarea>
+      </div>
+      <div class="question">
+        <label class="question-label">What was missing that you wished you had?</label>
+        <textarea data-id="role1.missing"></textarea>
+      </div>
+      <div class="question">
+        <label class="question-label">Describe your relationship with your direct manager or the person you answered to. Were they supportive, demanding, absent, micromanaging, mentor-like, adversarial?</label>
+        <textarea data-id="role1.manager"></textarea>
+      </div>
+      <div class="question">
+        <label class="question-label">Rate 1 to 10:</label>
+        <table class="ranking-table">
+          <thead>
+            <tr><th>Dimension</th><th>Rating</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Stress level (1 = calm, 10 = crushing)</td><td><input type="text" data-id="role1.r_stress"></td></tr>
+            <tr><td>Purpose alignment (1 = none, 10 = deeply meaningful)</td><td><input type="text" data-id="role1.r_purpose"></td></tr>
+            <tr><td>Quality of people and relationships</td><td><input type="text" data-id="role1.r_people"></td></tr>
+            <tr><td>Work-life balance</td><td><input type="text" data-id="role1.r_balance"></td></tr>
+            <tr><td>Autonomy and trust</td><td><input type="text" data-id="role1.r_autonomy"></td></tr>
+            <tr><td>How valued and respected you felt</td><td><input type="text" data-id="role1.r_respected"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="question">
+        <label class="question-label">Why did you leave (or why are you still here)? What was the final straw or turning point?</label>
+        <textarea data-id="role1.why_left"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="add-role-btn" onclick="addRole()">+ Add another role</button>
+
+  <div class="subsection-header">Cross-Role Pattern Analysis</div>
+
+  <div class="question">
+    <label class="question-label">5.A Looking across all the roles you've listed, what do the WORST parts have in common?</label>
+    <textarea data-id="5.A" class="tall"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">5.B What do the BEST parts have in common?</label>
+    <textarea data-id="5.B" class="tall"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">5.C What specific situations, dynamics, or types of interactions cause you the most stress? Be as specific as possible.</label>
+    <p class="question-hint">E.g., "when a manager questions my judgment in front of stakeholders," not just "bad managers."</p>
+    <textarea data-id="5.C" class="tall"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">5.D Was there a single moment across any of these roles where you felt genuinely proud, energized, and aligned with your work? Describe it in detail.</label>
+    <p class="question-hint">What were you doing? Who were you with? What made it feel different?</p>
+    <textarea data-id="5.D" class="tall"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">5.E At each place you've worked, did you feel like the work actually mattered to someone? Could you see the impact?</label>
+    <textarea data-id="5.E" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 6: AUTHORITY AND POWER DYNAMICS ==================== -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <h2>6. Authority and Power Dynamics</h2>
+    <p>Your relationship with bosses, authority figures, and power dynamics tends to repeat across environments unless the root is understood. These questions get at the pattern.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">6.1 Describe the worst boss or authority figure you've had. What specifically did they do that affected you? How did it make you feel?</label>
+    <textarea data-id="6.1" class="tall"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">6.2 Describe the best boss or mentor you've had (work or otherwise). What made them different?</label>
+    <textarea data-id="6.2" class="tall"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">6.3 When an authority figure criticizes your work or pushes back on your ideas, what is your internal reaction? (Not what you say outwardly, what you FEEL.)</label>
+    <textarea data-id="6.3" class="tall"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">6.4 Do you tend to over-accommodate authority figures (say yes when you want to say no, absorb their stress, avoid pushing back)? Or resist and then resent?</label>
+    <textarea data-id="6.4" class="tall"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">6.5 If you've ever considered being self-employed or being your own boss, how much of that desire is about building something versus escaping having a boss?</label>
+    <div class="percentage-row"><span>Building something:</span><input type="text" data-id="6.5a" placeholder="0-100"><span>%</span></div>
+    <div class="percentage-row"><span>Escaping having a boss:</span><input type="text" data-id="6.5b" placeholder="0-100"><span>%</span></div>
+  </div>
+  <div class="question">
+    <label class="question-label">6.6 If you had a boss who genuinely respected you, gave you autonomy, protected your time, and treated you like a partner, would work feel different? How?</label>
+    <textarea data-id="6.6" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 7: MENTAL HEALTH AND BURNOUT ==================== -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <h2>7. Mental Health and Burnout</h2>
+    <p>These questions gauge where you are right now, what kind of recovery you may need, and how burnout has shaped your worldview. Some of your feelings about work may be burnout talking; some may be genuine values. Distinguishing them matters.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.1 Check any symptoms you're currently experiencing:</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" data-id="7.1.a"> Physical exhaustion even after rest</label>
+      <label><input type="checkbox" data-id="7.1.b"> Difficulty concentrating or making decisions</label>
+      <label><input type="checkbox" data-id="7.1.c"> Cynicism or detachment from work</label>
+      <label><input type="checkbox" data-id="7.1.d"> Irritability or emotional volatility</label>
+      <label><input type="checkbox" data-id="7.1.e"> Loss of interest in things you used to enjoy</label>
+      <label><input type="checkbox" data-id="7.1.f"> Sleep disruption (trouble falling asleep, staying asleep, or waking exhausted)</label>
+      <label><input type="checkbox" data-id="7.1.g"> Anxiety about work outside of work hours</label>
+      <label><input type="checkbox" data-id="7.1.h"> Feeling like your work doesn't matter</label>
+      <label><input type="checkbox" data-id="7.1.i"> Resentment toward managers or leadership</label>
+      <label><input type="checkbox" data-id="7.1.j"> Physical symptoms (headaches, jaw tension, stomach issues, back/neck pain)</label>
+      <label><input type="checkbox" data-id="7.1.k"> Dread on Sunday evenings or Monday mornings</label>
+      <label><input type="checkbox" data-id="7.1.l"> Withdrawing from friends or social activities</label>
+      <label><input type="checkbox" data-id="7.1.m"> Numbing behaviors (excessive scrolling, drinking, overeating, avoidance)</label>
+      <label><input type="checkbox" data-id="7.1.n"> Feeling trapped or stuck</label>
+    </div>
+    <label class="question-label" style="margin-top:0.8rem;">Other:</label>
+    <textarea data-id="7.1.other" class="short"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.2 On a scale of 1 to 10, how burned out do you feel right now?</label>
+    <input type="text" data-id="7.2" placeholder="1-10" style="width:100px">
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.3 When was the last time you felt genuinely rested and at peace? What was happening in your life at that time?</label>
+    <textarea data-id="7.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.4 What does recovery look like for you? What activities, environments, or routines help you feel restored?</label>
+    <textarea data-id="7.4" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.5 How much of your identity is wrapped up in your job title, industry, salary, or employer? If someone at a party asks "what do you do?" and you couldn't say your current answer, how would you feel?</label>
+    <textarea data-id="7.5" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.6 Some of your desire to change your situation may be a genuine, stable value ("this isn't aligned with who I am"). Some may be burnout distortion ("I hate everything right now because I'm depleted"). What percentage of your current feelings are:</label>
+    <div class="percentage-row"><span>Genuine, stable values:</span><input type="text" data-id="7.6a" placeholder="0-100"><span>%</span></div>
+    <div class="percentage-row"><span>Burnout distortion:</span><input type="text" data-id="7.6b" placeholder="0-100"><span>%</span></div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.7 What is the MAXIMUM level of work stress you're willing to tolerate going forward? (1 = near zero, 10 = what you've been enduring)</label>
+    <input type="text" data-id="7.7" placeholder="1-10" style="width:100px">
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.8 If you could fully unplug (zero career decisions, zero job searching, zero planning), how many weeks would you need before you felt ready to engage with next steps?</label>
+    <input type="text" data-id="7.8" placeholder="e.g., 4 weeks" style="width:200px">
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.9 Rate each practice on importance to YOUR wellbeing (1-5), and note whether you're currently doing it:</label>
+    <table class="ranking-table">
+      <thead>
+        <tr><th>Practice</th><th>Importance (1-5)</th><th>Doing it?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Movement or exercise</td><td><input type="text" data-id="7.9.exercise.imp"></td><td><select data-id="7.9.exercise.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+        <tr><td>Meditation or mindfulness</td><td><input type="text" data-id="7.9.med.imp"></td><td><select data-id="7.9.med.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+        <tr><td>Time in nature</td><td><input type="text" data-id="7.9.nature.imp"></td><td><select data-id="7.9.nature.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+        <tr><td>Cooking or preparing food</td><td><input type="text" data-id="7.9.cook.imp"></td><td><select data-id="7.9.cook.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+        <tr><td>Creative expression (art, writing, music, building)</td><td><input type="text" data-id="7.9.create.imp"></td><td><select data-id="7.9.create.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+        <tr><td>Quality time with close friends</td><td><input type="text" data-id="7.9.friends.imp"></td><td><select data-id="7.9.friends.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+        <tr><td>Therapy or coaching</td><td><input type="text" data-id="7.9.therapy.imp"></td><td><select data-id="7.9.therapy.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+        <tr><td>Reading or learning for pleasure</td><td><input type="text" data-id="7.9.read.imp"></td><td><select data-id="7.9.read.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+        <tr><td>Spiritual or religious practice</td><td><input type="text" data-id="7.9.spirit.imp"></td><td><select data-id="7.9.spirit.doing"><option></option><option>Yes</option><option>Sometimes</option><option>No</option></select></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="question">
+    <label class="question-label">7.10 Where does stress show up in your body?</label>
+    <p class="question-hint">E.g., jaw, shoulders, stomach, chest, headaches, back, sleep disruption.</p>
+    <textarea data-id="7.10"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 8: MONEY ==================== -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <h2>8. Your Relationship with Money</h2>
+    <p>Your financial position and your emotional relationship with money are not the same thing. Both matter. Use ranges or buckets if you don't want to share exact numbers; approximations are fine and will still enable a useful analysis.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.1 What's your approximate monthly spending (rent, food, insurance, transportation, subscriptions, discretionary)?</label>
+    <select data-id="8.1">
+      <option value="">Select a range...</option>
+      <option>Under $1,000/month</option>
+      <option>$1,000 to $2,500/month</option>
+      <option>$2,500 to $5,000/month</option>
+      <option>$5,000 to $8,000/month</option>
+      <option>$8,000 to $12,000/month</option>
+      <option>$12,000 to $20,000/month</option>
+      <option>Over $20,000/month</option>
+      <option>Don't know</option>
+    </select>
+    <label class="question-label" style="margin-top:0.6rem;">Notes on what drives your spending (optional):</label>
+    <textarea data-id="8.1.notes" class="short"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.2 Do you have any large expected one-time costs over the next 12 months? (wedding, moving, medical, home purchase, etc.)</label>
+    <textarea data-id="8.2"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.3 What's your approximate annual income right now (total, including any benefits you'd count)?</label>
+    <select data-id="8.3">
+      <option value="">Select a range...</option>
+      <option>No income currently</option>
+      <option>Under $30,000/year</option>
+      <option>$30,000 to $60,000/year</option>
+      <option>$60,000 to $100,000/year</option>
+      <option>$100,000 to $150,000/year</option>
+      <option>$150,000 to $250,000/year</option>
+      <option>$250,000 to $500,000/year</option>
+      <option>$500,000 to $1M/year</option>
+      <option>Over $1M/year</option>
+      <option>Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.4 What's your approximate liquid savings (cash and easily accessible investments, NOT retirement accounts)?</label>
+    <select data-id="8.4">
+      <option value="">Select a range...</option>
+      <option>Under $5,000</option>
+      <option>$5,000 to $25,000</option>
+      <option>$25,000 to $75,000</option>
+      <option>$75,000 to $200,000</option>
+      <option>$200,000 to $500,000</option>
+      <option>$500,000 to $1M</option>
+      <option>$1M to $3M</option>
+      <option>Over $3M</option>
+      <option>Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.5 What's your approximate retirement savings (401k, IRA, pension, similar locked accounts)?</label>
+    <select data-id="8.5">
+      <option value="">Select a range...</option>
+      <option>None yet</option>
+      <option>Under $10,000</option>
+      <option>$10,000 to $50,000</option>
+      <option>$50,000 to $150,000</option>
+      <option>$150,000 to $500,000</option>
+      <option>$500,000 to $1M</option>
+      <option>Over $1M</option>
+      <option>Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.6 Do you have debts? Approximate each category:</label>
+    <table class="ranking-table">
+      <thead>
+        <tr><th>Type</th><th>Approximate amount</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Student loans</td><td><input type="text" data-id="8.6.student" placeholder="e.g., $0 or $40K"></td></tr>
+        <tr><td>Credit card debt</td><td><input type="text" data-id="8.6.cc"></td></tr>
+        <tr><td>Mortgage</td><td><input type="text" data-id="8.6.mortgage"></td></tr>
+        <tr><td>Car or other loan</td><td><input type="text" data-id="8.6.car"></td></tr>
+        <tr><td>Medical debt</td><td><input type="text" data-id="8.6.medical"></td></tr>
+        <tr><td>Other (specify in notes below)</td><td><input type="text" data-id="8.6.other"></td></tr>
+      </tbody>
+    </table>
+    <label class="question-label" style="margin-top:0.6rem;">Any notes on your debt situation:</label>
+    <textarea data-id="8.6.notes" class="short"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.7 If you have a partner or spouse, what's their approximate income contribution and financial picture?</label>
+    <p class="question-hint">Skip if not applicable.</p>
+    <textarea data-id="8.7"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.8 Is there family wealth, inheritance, trust, or ongoing family financial support that factors into your life? How?</label>
+    <textarea data-id="8.8"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.9 What's the minimum annual household income that would make you feel genuinely comfortable (not rich, just at peace) in your current life situation?</label>
+    <input type="text" data-id="8.9" placeholder="Approximate $/year" style="width:220px">
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.10 What's the lowest salary you would accept for a role that was 9/10 on mission, culture, stress, and balance?</label>
+    <input type="text" data-id="8.10" placeholder="Approximate $/year" style="width:220px">
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.11 When you imagine your money running out, what comes up emotionally? Fear, shame, panic, numbness, indifference, determination? Be specific.</label>
+    <textarea data-id="8.11" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.12 Is there a number in your bank account below which you'd start feeling anxious, regardless of logic? What is it?</label>
+    <input type="text" data-id="8.12" placeholder="Approximate $" style="width:220px">
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.13 Rate your comfort level with each scenario (1 = very uncomfortable, 5 = totally fine):</label>
+    <table class="ranking-table">
+      <thead>
+        <tr><th>Scenario</th><th>Comfort (1-5)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>No earned income for 6 months</td><td><input type="text" data-id="8.13.6mo"></td></tr>
+        <tr><td>No earned income for 12 months</td><td><input type="text" data-id="8.13.12mo"></td></tr>
+        <tr><td>Earning half of what you earn now, for a role you love</td><td><input type="text" data-id="8.13.halfpay"></td></tr>
+        <tr><td>Living on a tight monthly budget for a year or more</td><td><input type="text" data-id="8.13.budget"></td></tr>
+        <tr><td>Moving to a lower-cost area to stretch your runway</td><td><input type="text" data-id="8.13.movelcol"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.14 What are your financial goals over the next 5 years?</label>
+    <p class="question-hint">Be specific. E.g., pay off debt, save for a house, build runway to take a sabbatical, early retirement, start a business with savings.</p>
+    <textarea data-id="8.14" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">8.15 Is there anything else about your financial situation I should know to give good advice?</label>
+    <textarea data-id="8.15"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 9: LIFE VALUES AND PRIORITIES ==================== -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <h2>9. Life Values and Priorities</h2>
+    <p>Now that you've reflected on history, self, and money, let's establish what actually matters to you.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">9.1 Rank the following from 1 (most important) to 12 (least important) in your life RIGHT NOW. Not what you think SHOULD matter. What actually does.</label>
+    <table class="ranking-table">
+      <thead>
+        <tr><th>Value</th><th>Rank (1-12)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Family time and presence</td><td><input type="text" data-id="9.1.family"></td></tr>
+        <tr><td>Financial security</td><td><input type="text" data-id="9.1.finsec"></td></tr>
+        <tr><td>Creative freedom and self-expression</td><td><input type="text" data-id="9.1.creative"></td></tr>
+        <tr><td>Working on something meaningful (mission)</td><td><input type="text" data-id="9.1.mission"></td></tr>
+        <tr><td>Physical and mental health</td><td><input type="text" data-id="9.1.health"></td></tr>
+        <tr><td>Deep relationships and human connection</td><td><input type="text" data-id="9.1.connection"></td></tr>
+        <tr><td>Autonomy and independence</td><td><input type="text" data-id="9.1.autonomy"></td></tr>
+        <tr><td>Low stress and peace of mind</td><td><input type="text" data-id="9.1.peace"></td></tr>
+        <tr><td>Career growth, learning, intellectual stimulation</td><td><input type="text" data-id="9.1.growth"></td></tr>
+        <tr><td>Building something that's mine (ownership)</td><td><input type="text" data-id="9.1.ownership"></td></tr>
+        <tr><td>Being part of a community (belonging)</td><td><input type="text" data-id="9.1.community"></td></tr>
+        <tr><td>Adventure, novelty, new experiences</td><td><input type="text" data-id="9.1.adventure"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="question">
+    <label class="question-label">9.2 What are your absolute non-negotiables going forward? (Things you refuse to sacrifice again, no matter the opportunity.)</label>
+    <textarea data-id="9.2" class="tall" placeholder="1.&#10;2.&#10;3.&#10;4.&#10;5."></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">9.3 What are you willing to sacrifice or trade down on if it means getting something more important?</label>
+    <textarea data-id="9.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">9.4 How did you define "success" five years ago?</label>
+    <textarea data-id="9.4"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">9.5 How do you define "success" right now?</label>
+    <textarea data-id="9.5"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">9.6 If those two answers are different, what changed?</label>
+    <textarea data-id="9.6" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">9.7 When you imagine being at the end of your life, what would make you feel it was a life well-lived? What would make it feel wasted?</label>
+    <div class="dual-answer">
+      <div>
+        <div class="dual-label">Well-lived:</div>
+        <textarea data-id="9.7a"></textarea>
+      </div>
+      <div>
+        <div class="dual-label">Wasted:</div>
+        <textarea data-id="9.7b"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 10: INTERESTS, PASSIONS, PURPOSE ==================== -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <h2>10. Interests, Passions, and Purpose</h2>
+    <p>Stated preferences and actual behavior often diverge. These questions surface what genuinely pulls at your attention, not just what you think you care about.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.1 What podcasts, YouTube channels, newsletters, books, or accounts do you consume regularly? List whatever comes to mind.</label>
+    <textarea data-id="10.1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.2 When you're with friends and the conversation flows freely, what topics do you bring up or get most animated about?</label>
+    <textarea data-id="10.2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.3 When you can't sleep, or you have a free hour with no obligations, what rabbit holes do you go down? What do you find yourself researching?</label>
+    <textarea data-id="10.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.4 What problems in the world do you notice and think "someone should fix that" or "I could do that better"?</label>
+    <textarea data-id="10.4" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.5 In the last 12 months, have you spent time (outside of work) learning about or experimenting with something that genuinely pulls you? What? Be specific.</label>
+    <textarea data-id="10.5" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.6 If you had to launch something (anything: a product, a service, a workshop, a newsletter, a nonprofit) in 30 days, what would you build? Don't worry about feasibility.</label>
+    <textarea data-id="10.6" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.7 Would you rather help 10 people deeply and personally, or 10,000 people through a product or platform? Or both? Why?</label>
+    <textarea data-id="10.7" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.8 Is there a specific population you feel most drawn to serve or work with?</label>
+    <p class="question-hint">E.g., people in a specific life stage, culture, profession, health condition, community.</p>
+    <textarea data-id="10.8"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.9 Of the interests you listed, which ones could you see yourself doing the UNGLAMOROUS, tedious daily work of (not just the exciting part)?</label>
+    <textarea data-id="10.9" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">10.10 Is there a calling, mission, or purpose that feels inescapable to you? Something you keep coming back to no matter what?</label>
+    <textarea data-id="10.10" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 11: SKILLS, STRENGTHS, AND ENERGY ==================== -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <h2>11. Skills, Strengths, and Energy</h2>
+    <p>What you're good at, what drains you, and what you could sustain for years.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.1 List your top skills (what you've been praised for, delivered on, relied on for) from your professional life:</label>
+    <textarea data-id="11.1" class="tall" placeholder="1.&#10;2.&#10;3.&#10;4.&#10;5.&#10;6.&#10;7.&#10;8."></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.2 Sort those into two buckets:</label>
+    <div class="dual-answer">
+      <div>
+        <div class="dual-label">Skills that give me energy (I could do all day):</div>
+        <textarea data-id="11.2a"></textarea>
+      </div>
+      <div>
+        <div class="dual-label">Skills that drain me (I'm good at them but they exhaust me):</div>
+        <textarea data-id="11.2b"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.3 What skills do you want to develop or use more in the next chapter of your life?</label>
+    <textarea data-id="11.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.4 What are you naturally good at that you've never been paid for?</label>
+    <p class="question-hint">E.g., connecting people, teaching, cooking, design, coaching, writing, hosting, building things.</p>
+    <textarea data-id="11.4" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.5 List any personal projects, side pursuits, or non-professional things you've invested real time into (finished or not). What drew you to them?</label>
+    <textarea data-id="11.5" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.6 Of all the things you do (work and personal), what makes you lose track of time in a good way?</label>
+    <textarea data-id="11.6" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.7 If someone who knows you well described your superpower in one sentence, what would they say?</label>
+    <textarea data-id="11.7"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.8 What type of problems do you most enjoy solving?</label>
+    <p class="question-hint">E.g., "how do we get this product to market," "how do we make this person feel better," "how do we build this thing," "how do we understand this situation."</p>
+    <textarea data-id="11.8" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.9 Of all the personal projects you've started, how many are TRULY finished vs. started-and-stalled? What's the pattern?</label>
+    <div class="dual-answer">
+      <div>
+        <div class="dual-label">Finished:</div>
+        <textarea data-id="11.9a" class="short"></textarea>
+      </div>
+      <div>
+        <div class="dual-label">Stalled/abandoned:</div>
+        <textarea data-id="11.9b" class="short"></textarea>
+      </div>
+    </div>
+    <label class="question-label" style="margin-top:0.6rem;">Pattern you notice:</label>
+    <textarea data-id="11.9c"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.10 When you start a new project or commitment, how long does the initial excitement typically last before the energy drops? What happens at that point? Do you push through, pivot, or move on?</label>
+    <textarea data-id="11.10" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.11 What's the longest you've sustained effort on a single pursuit (personal or professional)? What kept you going?</label>
+    <textarea data-id="11.11" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">11.12 Are you a STARTER or a FINISHER? Do you love the zero-to-one phase (the idea, the prototype, the excitement) or the one-to-hundred phase (refining, scaling, maintaining)?</label>
+    <textarea data-id="11.12" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 12: RELATIONSHIPS AND COMMUNITY ==================== -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <h2>12. Relationships and Community</h2>
+    <p>Your social landscape and how it factors into what comes next.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">12.1 Outside of work and your immediate household, who are the 3 to 5 people you're closest to? What role do they play in your life?</label>
+    <textarea data-id="12.1" class="tall" placeholder="1.&#10;2.&#10;3.&#10;4.&#10;5."></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">12.2 Do you feel like you have a community right now? Where do you feel you belong?</label>
+    <textarea data-id="12.2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">12.3 Has your social life suffered because of work stress or other pressures? How?</label>
+    <textarea data-id="12.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">12.4 What kind of people do you want to spend your days around? Describe the energy, values, and vibe of your ideal colleagues or collaborators.</label>
+    <textarea data-id="12.4" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">12.5 How important is it that your next path involves working with other people daily vs. working alone or primarily online? (1-10)</label>
+    <input type="text" data-id="12.5" placeholder="1-10" style="width:100px">
+  </div>
+
+  <div class="question">
+    <label class="question-label">12.6 Is there anyone in your life who has made a transition similar to what you're considering? What did they do? How did it go?</label>
+    <textarea data-id="12.6" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">12.7 How loved do you feel right now? Not abstractly: who specifically shows you they love you in a way you actually feel?</label>
+    <textarea data-id="12.7" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 13: WHAT YOU WANT FROM WORK ==================== -->
+<div class="section" id="s13">
+  <div class="section-header">
+    <h2>13. What You Want From Work</h2>
+    <p>Employment, self-employment, building something, stepping back. What shape do you want work to take in your life?</p>
+  </div>
+
+  <div class="subsection-header">Preferred Setup</div>
+
+  <div class="question">
+    <label class="question-label">13.1 If you took (or stayed in) employment, describe your ideal setup:</label>
+    <table class="ranking-table">
+      <thead><tr><th>Attribute</th><th>Your ideal</th></tr></thead>
+      <tbody>
+        <tr><td>Organization size (startup, 50-200, 200-1000, 1000+)</td><td><input type="text" data-id="13.1.size"></td></tr>
+        <tr><td>Culture (remote, hybrid, in-office)</td><td><input type="text" data-id="13.1.culture"></td></tr>
+        <tr><td>Location</td><td><input type="text" data-id="13.1.location"></td></tr>
+        <tr><td>Commute (max minutes one way)</td><td><input type="text" data-id="13.1.commute"></td></tr>
+        <tr><td>Level you'd accept</td><td><input type="text" data-id="13.1.level"></td></tr>
+        <tr><td>Salary floor</td><td><input type="text" data-id="13.1.salaryfloor"></td></tr>
+        <tr><td>Maximum hours per week</td><td><input type="text" data-id="13.1.maxhours"></td></tr>
+        <tr><td>Industry or sector</td><td><input type="text" data-id="13.1.industry"></td></tr>
+        <tr><td>Team size you'd want to be on</td><td><input type="text" data-id="13.1.teamsize"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.2 Name 3 to 5 organizations (or types of organizations) you admire or feel drawn to. For each, say why.</label>
+    <textarea data-id="13.2" class="tall" placeholder="1. [Org] — [why]&#10;2. [Org] — [why]&#10;3. [Org] — [why]"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.3 Would you take a significant pay cut (30 to 60%) for a role that scored 9/10 on mission, culture, and balance?</label>
+    <textarea data-id="13.3"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.4 What would a "good boss" look like? Describe the specific qualities of a manager you'd actually want to work for.</label>
+    <textarea data-id="13.4" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.5 Is there a type of role or function you haven't tried that interests you?</label>
+    <textarea data-id="13.5" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.6 Could you see yourself in an industry very different from your current one? Which ones pull at you?</label>
+    <textarea data-id="13.6" class="tall"></textarea>
+  </div>
+
+  <div class="subsection-header">Self-Employment or Building Something Readiness</div>
+
+  <div class="question">
+    <label class="question-label">13.7 It's Monday morning. Nobody is expecting anything from you. No meetings, no deadlines. Just you and your ideas. What do you do? Do you thrive in that situation or drift?</label>
+    <textarea data-id="13.7" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.8 Describe a time you failed at something meaningful (not a small mistake, a real failure). What happened? How did you respond? How long did it take to recover?</label>
+    <textarea data-id="13.8" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.9 How comfortable are you telling people about something you've made and asking them to pay for it? Have you ever sold anything (even informally)?</label>
+    <textarea data-id="13.9" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.10 Imagine you spend 3 months building something and launch it. In the first month, 200 people see it and 3 buy it. How do you feel? What do you do next?</label>
+    <textarea data-id="13.10" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.11 Self-employment often means long stretches working alone, especially early on. How would you handle weeks of solo work with no colleagues?</label>
+    <textarea data-id="13.11" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.12 Have you ever run a business, sold something, or managed something end-to-end? Describe any experience, however informal.</label>
+    <textarea data-id="13.12" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.13 What is your biggest fear about the self-employment / building-something route?</label>
+    <textarea data-id="13.13" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.14 What is your biggest fear about staying on an employee path?</label>
+    <textarea data-id="13.14" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">13.15 Could you see yourself working an employee job while building something on the side? What would that look like day-to-day?</label>
+    <textarea data-id="13.15" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 14: THE DECISION ==================== -->
+<div class="section" id="s14">
+  <div class="section-header">
+    <h2>14. The Decision</h2>
+    <p>Questions that pressure-test paths against each other.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">14.1 Do you thrive with external structure (deadlines, priorities set by others, regular check-ins) or without it (you set the pace, you decide what matters)? Be honest, not aspirational.</label>
+    <textarea data-id="14.1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">14.2 How quickly do you need feedback to know something is working? Employment gives regular check-ins. Self-employment can give months of silence. Which can you tolerate?</label>
+    <textarea data-id="14.2" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">14.3 Picture the worst Tuesday in an employee job (boring meeting, pointless project, frustrating boss). Now picture the worst Tuesday as self-employed (no customers, no income, working alone, doubt creeping in). Which feels more survivable?</label>
+    <div class="dual-answer">
+      <div>
+        <div class="dual-label">Worst employee Tuesday feels:</div>
+        <textarea data-id="14.3a"></textarea>
+      </div>
+      <div>
+        <div class="dual-label">Worst self-employed Tuesday feels:</div>
+        <textarea data-id="14.3b"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="question">
+    <label class="question-label">14.4 In 10 years, which would you regret more: having tried a major change and failed, or having never tried at all?</label>
+    <textarea data-id="14.4" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">14.5 Have you made any major life decisions before that went against conventional wisdom or what was "safe"? How did those turn out?</label>
+    <textarea data-id="14.5" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">14.6 If you stayed in your current situation exactly as it is for the next 3 years, what do you imagine you'd feel?</label>
+    <textarea data-id="14.6" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 15: LIFE DESIGN ==================== -->
+<div class="section" id="s15">
+  <div class="section-header">
+    <h2>15. Life Design</h2>
+    <p>Zoom out from career to the whole life you're building.</p>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.1 What role do you want work to play in your life? (E.g., "a thing I do during defined hours then fully disconnect," vs. "integrated into my life naturally," vs. "central to my identity," vs. "just a source of income.")</label>
+    <textarea data-id="15.1" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.2 How many hours per week do you WANT to work in each of the next few years?</label>
+    <table class="ranking-table">
+      <thead><tr><th>Year from now</th><th>Hours/week</th></tr></thead>
+      <tbody>
+        <tr><td>1 year</td><td><input type="text" data-id="15.2.1"></td></tr>
+        <tr><td>3 years</td><td><input type="text" data-id="15.2.3"></td></tr>
+        <tr><td>5 years</td><td><input type="text" data-id="15.2.5"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.3 Where do you want to live for the next 5 years? Is your current location permanent, or would you consider somewhere else?</label>
+    <textarea data-id="15.3" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.4 Describe your IDEAL Tuesday 3 years from now. Hour by hour.</label>
+    <textarea data-id="15.4" class="tall" placeholder="6:00 AM:&#10;8:00 AM:&#10;10:00 AM:&#10;12:00 PM:&#10;2:00 PM:&#10;4:00 PM:&#10;6:00 PM:&#10;8:00 PM:&#10;10:00 PM:"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.5 What would you regret NOT doing if you knew you only had 5 more years?</label>
+    <textarea data-id="15.5" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.6 If money were truly not a factor, what would you do with your time?</label>
+    <textarea data-id="15.6" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.7 Have you discussed your vision of the next 5 years with a partner, close family, or someone whose life is intertwined with yours? What are their hopes, and how do they align or diverge from yours?</label>
+    <p class="question-hint">Skip if not applicable.</p>
+    <textarea data-id="15.7" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.8 What do you want the people who love you to see when they look at how you relate to work and life?</label>
+    <textarea data-id="15.8" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">15.9 Is there something you've been postponing (a trip, a conversation, a project, a decision) that you'd regret not doing?</label>
+    <textarea data-id="15.9" class="tall"></textarea>
+  </div>
+</div>
+
+<!-- ==================== SECTION 16: RAPID FIRE + ANYTHING ELSE ==================== -->
+<div class="section" id="s16">
+  <div class="section-header">
+    <h2>16. Rapid Fire and Anything Else</h2>
+    <p>Don't overthink. First answer that comes to mind. One sentence max for each.</p>
+  </div>
+
+  <div class="subsection-header">Rapid Fire</div>
+
+  <div class="question">
+    <label class="question-label">16.1 The thing I'm most afraid of right now is:</label>
+    <textarea data-id="16.1" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.2 The thing I'm most excited about right now is:</label>
+    <textarea data-id="16.2" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.3 If I could wake up tomorrow in a new life, it would look like:</label>
+    <textarea data-id="16.3" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.4 The last time I felt truly alive was:</label>
+    <textarea data-id="16.4" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.5 The person I most admire and why:</label>
+    <textarea data-id="16.5" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.6 If I never had to work another day, I would spend my time:</label>
+    <textarea data-id="16.6" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.7 The thing I keep avoiding thinking about is:</label>
+    <textarea data-id="16.7" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.8 If I'm being completely honest with myself, what I actually want is:</label>
+    <textarea data-id="16.8" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.9 The thing I'd most want someone to say about me at my funeral is:</label>
+    <textarea data-id="16.9" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.10 In one word, how do I feel about my future:</label>
+    <textarea data-id="16.10" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.11 The lie I tell myself most often is:</label>
+    <textarea data-id="16.11" class="short"></textarea>
+  </div>
+  <div class="question">
+    <label class="question-label">16.12 What I actually think about money in one sentence:</label>
+    <textarea data-id="16.12" class="short"></textarea>
+  </div>
+
+  <div class="subsection-header">Anything Else</div>
+
+  <div class="question">
+    <label class="question-label">16.13 Is there anything on your mind that doesn't fit into these sections? Anything you want to make sure gets factored into the analysis?</label>
+    <textarea data-id="16.13" class="tall"></textarea>
+  </div>
+
+  <div class="question">
+    <label class="question-label">16.14 What question do you wish I had asked that I didn't?</label>
+    <textarea data-id="16.14" class="tall"></textarea>
+  </div>
+</div>
+
+<div style="text-align:center; padding:2rem 0 1rem; color:var(--text-secondary); font-size:0.9rem;">
+  You've reached the end. Take your time. Export when ready.
+</div>
+
+<div class="export-bar">
+  <button class="btn btn-secondary" onclick="saveProgress()">Save Progress</button>
+  <button class="btn btn-primary" onclick="exportMarkdown()">Export as Markdown</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'career-questionnaire-universal-v1';
+let roleCounter = 1;
+
+function getAllInputs() {
+  return document.querySelectorAll('textarea[data-id], input[data-id], select[data-id]');
+}
+
+function collectAnswers() {
+  const answers = {};
+  getAllInputs().forEach(el => {
+    const id = el.dataset.id;
+    if (el.type === 'checkbox') {
+      answers[id] = el.checked;
+    } else {
+      answers[id] = el.value;
+    }
+  });
+  answers.__roleCount = roleCounter;
+  return answers;
+}
+
+function restoreAnswers(answers) {
+  if (!answers) return;
+  if (answers.__roleCount && answers.__roleCount > 1) {
+    for (let i = 2; i <= answers.__roleCount; i++) {
+      addRole(false);
+    }
+  }
+  getAllInputs().forEach(el => {
+    const id = el.dataset.id;
+    if (id in answers) {
+      if (el.type === 'checkbox') {
+        el.checked = answers[id];
+      } else {
+        el.value = answers[id];
+      }
+    }
+  });
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collectAnswers()));
+  showToast('Progress saved');
+}
+
+function autoSave() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(collectAnswers()));
+}
+
+function updateProgress() {
+  const inputs = getAllInputs();
+  let filled = 0;
+  inputs.forEach(el => {
+    if (el.type === 'checkbox') {
+      if (el.checked) filled++;
+    } else if (el.value.trim()) {
+      filled++;
+    }
+  });
+  document.getElementById('progress').textContent = `${filled} / ${inputs.length} answered`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function addRole(userInitiated) {
+  roleCounter++;
+  const n = roleCounter;
+  const container = document.getElementById('roles-container');
+  const block = document.createElement('div');
+  block.className = 'role-block';
+  block.dataset.roleIndex = n;
+  block.innerHTML = `
+    <div class="role-block-header">
+      <div class="role-block-title">Role ${n}</div>
+      <button type="button" class="role-remove-btn" onclick="removeRole(this)">Remove</button>
+    </div>
+    <div class="question">
+      <label class="question-label">Company or context, role title, duration, and a one-line description of what you did:</label>
+      <textarea data-id="role${n}.meta"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">What did you genuinely enjoy about this role?</label>
+      <textarea data-id="role${n}.enjoyed"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">What drained or frustrated you?</label>
+      <textarea data-id="role${n}.drained"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">What was missing that you wished you had?</label>
+      <textarea data-id="role${n}.missing"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">Describe your relationship with your direct manager or the person you answered to:</label>
+      <textarea data-id="role${n}.manager"></textarea>
+    </div>
+    <div class="question">
+      <label class="question-label">Rate 1 to 10:</label>
+      <table class="ranking-table">
+        <thead>
+          <tr><th>Dimension</th><th>Rating</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Stress level (1 = calm, 10 = crushing)</td><td><input type="text" data-id="role${n}.r_stress"></td></tr>
+          <tr><td>Purpose alignment</td><td><input type="text" data-id="role${n}.r_purpose"></td></tr>
+          <tr><td>Quality of people and relationships</td><td><input type="text" data-id="role${n}.r_people"></td></tr>
+          <tr><td>Work-life balance</td><td><input type="text" data-id="role${n}.r_balance"></td></tr>
+          <tr><td>Autonomy and trust</td><td><input type="text" data-id="role${n}.r_autonomy"></td></tr>
+          <tr><td>How valued and respected you felt</td><td><input type="text" data-id="role${n}.r_respected"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="question">
+      <label class="question-label">Why did you leave (or why are you still here)? What was the final straw or turning point?</label>
+      <textarea data-id="role${n}.why_left"></textarea>
+    </div>
+  `;
+  container.appendChild(block);
+  if (userInitiated !== false) {
+    autoSave();
+    updateProgress();
+  }
+}
+
+function removeRole(btn) {
+  const block = btn.closest('.role-block');
+  if (block) {
+    block.remove();
+    autoSave();
+    updateProgress();
+  }
+}
+
+function exportMarkdown() {
+  const answers = collectAnswers();
+  const date = new Date().toISOString().split('T')[0];
+  let md = `# Life and Career Self-Assessment \u2014 Completed Answers\n\n`;
+  md += `**Completed on**: ${date}\n\n---\n\n`;
+
+  const sections = document.querySelectorAll('.section');
+  sections.forEach(section => {
+    const header = section.querySelector('.section-header h2');
+    if (header) {
+      md += `## ${header.textContent}\n\n`;
+    }
+
+    const blocks = section.querySelectorAll('.question, .subsection-header, .role-block');
+
+    blocks.forEach(blk => {
+      if (blk.classList.contains('subsection-header')) {
+        md += `### ${blk.textContent.trim()}\n\n`;
+        return;
+      }
+
+      if (blk.classList.contains('role-block')) {
+        const title = blk.querySelector('.role-block-title');
+        if (title) md += `#### ${title.textContent.trim()}\n\n`;
+        const subQuestions = blk.querySelectorAll('.question');
+        subQuestions.forEach(q => renderQuestion(q));
+        return;
+      }
+
+      renderQuestion(blk);
+    });
+
+    md += '---\n\n';
+
+    function renderQuestion(q) {
+      const label = q.querySelector('.question-label');
+      if (label) {
+        md += `**${label.textContent.trim()}**\n\n`;
+      }
+
+      const checkboxes = q.querySelectorAll('input[type="checkbox"]');
+      if (checkboxes.length > 0) {
+        checkboxes.forEach(cb => {
+          const cbLabel = cb.closest('label');
+          if (cbLabel) {
+            md += `- [${cb.checked ? 'x' : ' '}] ${cbLabel.textContent.trim()}\n`;
+          }
+        });
+        const otherTA = q.querySelector('textarea[data-id$=".other"]');
+        if (otherTA && otherTA.value.trim()) {
+          md += `- Other: ${otherTA.value.trim()}\n`;
+        }
+        md += '\n';
+        return;
+      }
+
+      const table = q.querySelector('.ranking-table');
+      if (table) {
+        const rows = table.querySelectorAll('tr');
+        if (rows.length > 1) {
+          const headerCells = rows[0].querySelectorAll('th');
+          md += '| ' + Array.from(headerCells).map(c => c.textContent.trim()).join(' | ') + ' |\n';
+          md += '|' + Array.from(headerCells).map(() => '---').join('|') + '|\n';
+          for (let i = 1; i < rows.length; i++) {
+            const cells = rows[i].querySelectorAll('td');
+            const vals = Array.from(cells).map(cell => {
+              const input = cell.querySelector('input, select, textarea');
+              if (input) {
+                if (input.type === 'checkbox') return input.checked ? 'Yes' : 'No';
+                return input.value.trim() || '___';
+              }
+              return cell.textContent.trim();
+            });
+            md += '| ' + vals.join(' | ') + ' |\n';
+          }
+          md += '\n';
+        }
+        return;
+      }
+
+      const dualLabels = q.querySelectorAll('.dual-label');
+      if (dualLabels.length > 0) {
+        dualLabels.forEach(dl => {
+          const ta = dl.nextElementSibling;
+          if (ta) {
+            md += `${dl.textContent.trim()}\n\`\`\`\n${ta.value.trim() || '___'}\n\`\`\`\n\n`;
+          }
+        });
+        return;
+      }
+
+      const percentRows = q.querySelectorAll('.percentage-row');
+      if (percentRows.length > 0) {
+        percentRows.forEach(row => {
+          const span = row.querySelector('span');
+          const input = row.querySelector('input');
+          if (span && input) {
+            md += `${span.textContent.trim()} ${input.value.trim() || '___'}%\n`;
+          }
+        });
+        md += '\n';
+        return;
+      }
+
+      const inputs = q.querySelectorAll('textarea[data-id], input[data-id], select[data-id]');
+      inputs.forEach(el => {
+        if (el.type === 'checkbox') return;
+        const val = el.value.trim();
+        if (el.tagName === 'TEXTAREA') {
+          md += `\`\`\`\n${val || '___'}\n\`\`\`\n\n`;
+        } else {
+          md += `${val || '___'}\n\n`;
+        }
+      });
+    }
+  });
+
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `part1-answers-${date}.md`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Exported. Send the downloaded file back to the person who sent you this link.');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try { restoreAnswers(JSON.parse(saved)); } catch(e) {}
+  }
+  updateProgress();
+
+  let saveTimeout;
+  document.addEventListener('input', () => {
+    updateProgress();
+    clearTimeout(saveTimeout);
+    saveTimeout = setTimeout(autoSave, 1000);
+  });
+
+  document.addEventListener('change', () => {
+    updateProgress();
+    autoSave();
+  });
+});
+</script>
+
+</body>
+</html>

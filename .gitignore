@@ -1,0 +1,17 @@
+# Recipient passwords (never commit)
+**/password.txt
+
+# Unencrypted source HTML (only the encrypted versions go to GitHub)
+**/*.raw.html
+
+# Incoming markdown from recipients (sensitive)
+**/part1-answers.md
+**/part2-answers.md
+**/*-answers-raw.md
+
+# OS / editor cruft
+.DS_Store
+.vscode/
+.idea/
+*.swp
+node_modules/

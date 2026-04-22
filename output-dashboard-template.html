@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{RECIPIENT_NAME}} — Life and Career Analysis</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --text: #2d2a26;
+  --text-secondary: #6b6560;
+  --accent: #3d6b5e;
+  --accent-light: #e8f0ed;
+  --border: #e2ddd8;
+  --input-bg: #fdfcfb;
+  --input-border: #d4cfc9;
+  --input-focus: #3d6b5e;
+  --section-bg: #f5f2ee;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 17px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.nav-inner {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem 0;
+}
+
+.nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.3rem;
+}
+
+.nav-title {
+  font-family: 'Georgia', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.progress {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tab-list {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tab-list::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.78rem;
+  padding: 0.5rem 0.7rem;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover { color: var(--text); }
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+main {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 100px 1rem 90px;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.tab-panel h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.02em;
+}
+
+.tab-panel h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+.tab-panel hr + h2 { border-top: none; padding-top: 0; }
+
+.tab-panel h3 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+
+.tab-panel h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.tab-panel p {
+  margin-bottom: 0.9rem;
+  line-height: 1.7;
+}
+
+.tab-panel ul, .tab-panel ol {
+  margin-bottom: 1rem;
+  padding-left: 1.4rem;
+}
+
+.tab-panel li {
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+}
+
+.tab-panel strong { font-weight: 700; }
+.tab-panel em { font-style: italic; }
+
+.tab-panel hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.8rem 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1.2rem;
+  -webkit-overflow-scrolling: touch;
+}
+.table-wrap table { margin-bottom: 0; }
+
+.tab-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.2rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.tab-panel th {
+  background: var(--section-bg);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.8rem;
+}
+
+.tab-panel td {
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+}
+
+.tab-panel tr:nth-child(even) td {
+  background: var(--input-bg);
+}
+
+.tab-panel blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.7rem 1rem;
+  margin: 0.8rem 0 1rem;
+  background: var(--accent-light);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.tab-panel code {
+  background: var(--section-bg);
+  padding: 0.12rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.82em;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+.tab-panel pre {
+  background: #2d2a26;
+  color: #e8e4df;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 1.2rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.tab-panel pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.feedback-widget {
+  margin: 0.6rem 0 1.2rem;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.feedback-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.tag-btn {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1.5px solid;
+  cursor: pointer;
+  background: var(--surface);
+  transition: all 0.12s ease;
+  line-height: 1.3;
+}
+
+.tag-btn:hover { transform: scale(1.03); }
+
+.tag-looks-good { border-color: #3d6b5e; color: #3d6b5e; }
+.tag-looks-good.selected { background: #3d6b5e; color: #fff; }
+
+.tag-go-deeper { border-color: #3b6ea5; color: #3b6ea5; }
+.tag-go-deeper.selected { background: #3b6ea5; color: #fff; }
+
+.tag-disagree { border-color: #b5463a; color: #b5463a; }
+.tag-disagree.selected { background: #b5463a; color: #fff; }
+
+.tag-question { border-color: #b58a2e; color: #b58a2e; }
+.tag-question.selected { background: #b58a2e; color: #fff; }
+
+.feedback-textarea {
+  display: none;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  font-family: 'Georgia', serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 56px;
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.feedback-textarea:focus { border-color: var(--input-focus); }
+
+.feedback-widget.expanded .feedback-textarea { display: block; }
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 0.65rem 1rem;
+  z-index: 100;
+  box-shadow: 0 -1px 3px rgba(0,0,0,0.04);
+}
+
+.bottom-inner {
+  max-width: 740px;
+  margin: 0 auto;
+}
+
+.export-btn {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.export-btn:hover { background: #346050; }
+
+@media (max-width: 600px) {
+  html { font-size: 16px; }
+  main { padding-top: 90px; }
+  .tab-btn { font-size: 0.72rem; padding: 0.4rem 0.5rem; }
+  .nav-title { font-size: 0.88rem; }
+}
+</style>
+</head>
+<body>
+
+<!--
+  CURSOR INSTRUCTIONS (remove this comment in generated file):
+  
+  To generate the output dashboard for a specific recipient:
+  1. Read their part1-answers.md AND part2-answers.md.
+  2. Replace {{RECIPIENT_NAME}} with their first name.
+  3. Replace {{STORAGE_KEY}} with a unique key like "career-review-<name>-v1".
+  4. Fill in the 5 markdown string constants at the bottom of this file:
+     - thesisMd: 2-3 paragraph executive summary, archetype, anchor thesis
+     - whoyouareMd: core identity, strengths, blind spots, tendencies
+     - financialMd: current position, runway, emotional relationship with money, life/career impact
+     - interestsMd: stated vs revealed preferences, contradictions, where to focus
+     - prioritiesMd: triage list, open questions, expert framework summary
+  5. Use real markdown (with headings, tables, blockquotes, bullets) - marked.js will render it.
+  6. Escape backticks if embedding code. Use backslash-n for newlines if needed, but template literals preserve them naturally.
+-->
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <div class="nav-header">
+      <span class="nav-title">{{RECIPIENT_NAME}} — Analysis</span>
+      <span class="progress" id="progress">0 / 0 sections reviewed</span>
+    </div>
+    <div class="tab-list">
+      <button class="tab-btn active" data-doc="thesis">Thesis</button>
+      <button class="tab-btn" data-doc="whoyouare">Who You Are</button>
+      <button class="tab-btn" data-doc="financial">Financial Picture</button>
+      <button class="tab-btn" data-doc="interests">What Actually Interests You</button>
+      <button class="tab-btn" data-doc="priorities">Priorities</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div id="panel-thesis" class="tab-panel active"></div>
+  <div id="panel-whoyouare" class="tab-panel"></div>
+  <div id="panel-financial" class="tab-panel"></div>
+  <div id="panel-interests" class="tab-panel"></div>
+  <div id="panel-priorities" class="tab-panel"></div>
+</main>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <button class="export-btn" onclick="exportFeedback()">Export Feedback as Markdown</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = '{{STORAGE_KEY}}';
+
+const thesisMd = `{{THESIS_MD}}`;
+
+const whoyouareMd = `{{WHO_YOU_ARE_MD}}`;
+
+const financialMd = `{{FINANCIAL_MD}}`;
+
+const interestsMd = `{{INTERESTS_MD}}`;
+
+const prioritiesMd = `{{PRIORITIES_MD}}`;
+
+const docs = [
+  { id: 'thesis', title: 'Thesis', md: thesisMd },
+  { id: 'whoyouare', title: 'Who You Are', md: whoyouareMd },
+  { id: 'financial', title: 'Financial Picture', md: financialMd },
+  { id: 'interests', title: 'What Actually Interests You', md: interestsMd },
+  { id: 'priorities', title: 'Priorities', md: prioritiesMd }
+];
+
+let feedbackData = {};
+let totalSections = 0;
+
+function init() {
+  try {
+    feedbackData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  } catch (e) {
+    feedbackData = {};
+  }
+
+  docs.forEach(doc => {
+    const panel = document.getElementById('panel-' + doc.id);
+    panel.innerHTML = marked.parse(doc.md);
+
+    panel.querySelectorAll('table').forEach(table => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-wrap';
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+
+    injectWidgets(panel, doc.id);
+  });
+
+  restoreFeedback();
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.doc));
+  });
+
+  updateProgress();
+}
+
+function injectWidgets(panel, docId) {
+  const headings = panel.querySelectorAll('h2, h3');
+  headings.forEach((heading, idx) => {
+    const widgetId = docId + '-' + idx;
+    const widget = buildWidget(widgetId, heading.textContent.trim());
+    heading.after(widget);
+    totalSections++;
+  });
+}
+
+function buildWidget(widgetId, headingText) {
+  const div = document.createElement('div');
+  div.className = 'feedback-widget';
+  div.dataset.widgetId = widgetId;
+  div.dataset.heading = headingText;
+
+  const tags = document.createElement('div');
+  tags.className = 'feedback-tags';
+
+  const tagDefs = [
+    { label: 'Looks Good', cls: 'tag-looks-good' },
+    { label: 'Go Deeper', cls: 'tag-go-deeper' },
+    { label: 'I Disagree', cls: 'tag-disagree' },
+    { label: 'Question', cls: 'tag-question' }
+  ];
+
+  tagDefs.forEach(def => {
+    const btn = document.createElement('button');
+    btn.className = 'tag-btn ' + def.cls;
+    btn.dataset.tag = def.label;
+    btn.textContent = def.label;
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.classList.toggle('selected');
+      div.classList.add('expanded');
+      save();
+      updateProgress();
+    });
+    tags.appendChild(btn);
+  });
+
+  const textarea = document.createElement('textarea');
+  textarea.className = 'feedback-textarea';
+  textarea.placeholder = 'Your feedback on this section...';
+  textarea.addEventListener('focus', () => div.classList.add('expanded'));
+  textarea.addEventListener('input', () => { save(); updateProgress(); });
+  textarea.addEventListener('click', e => e.stopPropagation());
+
+  div.appendChild(tags);
+  div.appendChild(textarea);
+
+  div.addEventListener('click', () => {
+    div.classList.add('expanded');
+    textarea.focus();
+  });
+
+  return div;
+}
+
+function switchTab(docId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + docId).classList.add('active');
+  document.querySelector('.tab-btn[data-doc="' + docId + '"]').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function save() {
+  const data = {};
+  document.querySelectorAll('.feedback-widget').forEach(w => {
+    const id = w.dataset.widgetId;
+    const selectedTags = Array.from(w.querySelectorAll('.tag-btn.selected')).map(b => b.dataset.tag);
+    const text = w.querySelector('.feedback-textarea').value;
+    if (selectedTags.length > 0 || text.trim()) {
+      data[id] = { tags: selectedTags, text: text, heading: w.dataset.heading };
+    }
+  });
+  feedbackData = data;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function restoreFeedback() {
+  Object.entries(feedbackData).forEach(([id, data]) => {
+    const widget = document.querySelector('.feedback-widget[data-widget-id="' + id + '"]');
+    if (!widget) return;
+    if (data.tags && data.tags.length > 0) {
+      data.tags.forEach(tag => {
+        const btn = widget.querySelector('.tag-btn[data-tag="' + tag + '"]');
+        if (btn) btn.classList.add('selected');
+      });
+      widget.classList.add('expanded');
+    }
+    if (data.text) {
+      widget.querySelector('.feedback-textarea').value = data.text;
+      widget.classList.add('expanded');
+    }
+  });
+}
+
+function updateProgress() {
+  let reviewed = 0;
+  document.querySelectorAll('.feedback-widget').forEach(w => {
+    const hasTag = w.querySelector('.tag-btn.selected');
+    const hasText = w.querySelector('.feedback-textarea').value.trim();
+    if (hasTag || hasText) reviewed++;
+  });
+  document.getElementById('progress').textContent = reviewed + ' / ' + totalSections + ' sections reviewed';
+}
+
+function exportFeedback() {
+  const date = new Date().toISOString().split('T')[0];
+  let md = '# Review Feedback \u2014 {{RECIPIENT_NAME}} \u2014 ' + date + '\n\n';
+
+  docs.forEach(doc => {
+    const entries = Object.entries(feedbackData)
+      .filter(([id]) => id.startsWith(doc.id + '-'))
+      .sort(([a], [b]) => {
+        return parseInt(a.split('-').pop()) - parseInt(b.split('-').pop());
+      });
+
+    if (entries.length === 0) return;
+
+    md += '## ' + doc.title + '\n\n';
+
+    entries.forEach(([, data]) => {
+      md += '### Section: ' + data.heading + '\n';
+      if (data.tags && data.tags.length > 0) {
+        md += '**Tags**: ' + data.tags.join(', ') + '\n';
+      }
+      if (data.text && data.text.trim()) {
+        md += '**Feedback**: ' + data.text.trim() + '\n';
+      }
+      md += '\n';
+    });
+  });
+
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'review-feedback-{{RECIPIENT_NAME_LOWER}}-' + date + '.md';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
