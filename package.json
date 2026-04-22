@@ -1,0 +1,13 @@
+{
+  "name": "career-questionnaire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal career and life self-assessment system with per-recipient encrypted follow-ups and analysis.",
+  "scripts": {
+    "encrypt": "staticrypt",
+    "install-tools": "npm install"
+  },
+  "devDependencies": {
+    "staticrypt": "^3.5.4"
+  }
+}

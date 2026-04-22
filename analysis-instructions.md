@@ -91,17 +91,22 @@ Skip any section that isn't relevant for this recipient (e.g., skip D if they ha
 
 ### Step 5: Encrypt with staticrypt
 
-Generate a password using 4 random common words separated by hyphens. Example format: `copper-piano-lentil-arrow`. Avoid words longer than 8 characters. Use the `shell` tool to generate:
+Generate a password using 4 random common words separated by hyphens. Example format: `copper-piano-lentil-arrow`. Avoid words longer than 8 characters. Then run:
 
 ```bash
-# Pick 4 words from a safe list. Cursor should hardcode this list or use a small generator.
-# Then run:
-npx staticrypt recipients/<name>/part2.raw.html <password> -d recipients/<name>/ --short -o part2.html
+cd Career/universal
+./node_modules/.bin/staticrypt recipients/<name>/part2.raw.html -p <password> --short
 ```
 
-Note: `-o part2.html` writes to `recipients/<name>/part2.html`. The `--short` flag removes the HTML intro wrapper.
+By default, staticrypt outputs to `encrypted/<input-filename>`. Move it to the final location:
 
-If `staticrypt` is not yet installed, the first `npx` call will install it automatically (roughly 15 seconds). Subsequent calls are instant.
+```bash
+mkdir -p recipients/<name>
+mv encrypted/part2.raw.html recipients/<name>/part2.html
+rmdir encrypted 2>/dev/null || true
+```
+
+If `node_modules/.bin/staticrypt` does not exist, run `npm install` in `Career/universal` first.
 
 ### Step 6: Save password and MD
 
@@ -212,8 +217,11 @@ Structure:
 ### Step 4: Encrypt with staticrypt (same password as Part 2)
 
 ```bash
+cd Career/universal
 PW=$(cat recipients/<name>/password.txt)
-npx staticrypt recipients/<name>/output.raw.html "$PW" -d recipients/<name>/ --short -o output.html
+./node_modules/.bin/staticrypt recipients/<name>/output.raw.html -p "$PW" --short
+mv encrypted/output.raw.html recipients/<name>/output.html
+rmdir encrypted 2>/dev/null || true
 ```
 
 ### Step 5: Commit and push

@@ -34,6 +34,8 @@ The repo `career-questionnaire` is live on GitHub Pages under the account `spenc
 https://spencerlouie1.github.io/career-questionnaire/
 ```
 
+**If you're setting this up on a new machine**, run `npm install` inside `Career/universal/` once. That installs `staticrypt` locally. Cursor invokes it via `./node_modules/.bin/staticrypt`.
+
 ## Per-recipient flow (what you do)
 
 ### 1. Send Part 1

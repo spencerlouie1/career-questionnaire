@@ -9,9 +9,15 @@
 **/part2-answers.md
 **/*-answers-raw.md
 
+# Staticrypt intermediate output (auto-generated, moved to recipients/<name>/ after)
+encrypted/
+.staticrypt.json
+
+# Dependencies (re-installable via npm install)
+node_modules/
+
 # OS / editor cruft
 .DS_Store
 .vscode/
 .idea/
 *.swp
-node_modules/
